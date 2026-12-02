@@ -1,17 +1,19 @@
-// (a+b)%M=((a%M)+(b%M))%M
-// (a*b)%M=((a%M)*(b%M))%M
-// (a-b)%M=((a%M)-(b%M)+M)%M
-// (a/b)%M=((a%M)*((b^-1)%M))%M,(b^-1)=b^M-2 fermat’s little theorem
-// let,modular inverse of b and M=p;
+*// (a+b)%M=((a%M)+(b%M))%M
+*// (a*b)%M=((a%M)*(b%M))%M
+*// (a-b)%M=((a%M)-(b%M)+M)%M
+*// (a/b)%M=((a%M)*((b^-1)%M))%M,(b^-1)=b^M-2 fermat’s little theorem
+*//[(a%M * b%M)%M+c%M]%M  ‎ =  [a%M * b%M + c%M]%M
+
+
+*// let,modular inverse of b and M=p;
 // then (b*p)%M=1, this brute force approach to find p(mod inverse) which is the b^-1 but b^-1)=b^M-2 fermat’s little theorem helps to find 
 // the p without brute force
-
-
-// why 1e9+7
+// (b%M*b^-1%M)%M=(b/b)%M=(1)%M=1 i.e why (b*p)%M=1 this is brute force to find b^-1
+*// why 1e9+7
 // 1.this number is very close to int max capacity,u may have one more doubt that there are more prime number( 2.why prime number bcz in division
 // of modolo it helps)which come under the range of int greater than this, bcz  we have the value in mind of int is arount 10^9 so we go with it
 
-// why prime number
+*// why prime number
 // (b*p)%M=1, in this we need to find p which will give us 1 as result but when b is even b and p will be even and if M is also even u wont get 1
 // in any caseso we take prime number so that we have no common divisor
 // We use a prime number for the modulus M because we need to find a modular inverse p such that (b * p) % M = 1. For this inverse to exist, b and M
@@ -26,3 +28,13 @@
 // also a multiple of 3 (like 9), then both the original number and the divisor multiplied by the quotient are divisible by 3. Therefore, 
 //   their difference (the remainder) must also be divisible by 3. That's why when we divide multiples of 3 by 9, the remainder can only be 
 // 0, 3, or 6, never 1.
+
+*// one more property for multiplication and division
+// [(a%M * b%M)%M+c%M]%M  ‎ =  [a%M * b%M + c%M]%M
+// let  X=(a%M * b%M)
+
+// [X%M+c%M]%M‎ = [X+c%M]%M
+// as X=(X%M)+kM where kM is the multiple of k
+// [X+c]%M‎ = [(X%M)+c%M+km]%M; as km is multiple of m then %M will totally divide it without remainder so it is 0
+// [X+c]%M‎ = [X%M+c%M]%M
+// [X+c]%M ‎ =  [X+c]%M
