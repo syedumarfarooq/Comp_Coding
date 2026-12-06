@@ -20,15 +20,16 @@
 
 
 
-*//MY solution using dfs TLE
+*//MY solution using dfs 
+
 class Solution {
 public:
     void dfs(int i,vector<int> &ans,unordered_map<int,vector<int>> &adj){
        
-        for(int j=0;j<adj[i].size();j++){
-            int currNode=adj[i][j];
-            if(currNode==-1)continue;
-            adj[i][j]=-1;
+        while(!adj[i].empty()){
+            int currNode=adj[i].back();
+            adj[i].pop_back();
+            
             dfs(currNode,ans,adj);
         }
         ans.push_back(i);
@@ -64,7 +65,7 @@ public:
     }
 };
 
-*// Author solution used stack
+*//*************** Author solution used stack**************************
 
 class Solution {
 public:
