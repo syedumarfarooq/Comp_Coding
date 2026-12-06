@@ -63,3 +63,50 @@ public:
 
     }
 };
+
+*// Author solution used stack
+
+class Solution {
+public:
+    vector<vector<int>> validArrangement(vector<vector<int>>& pairs) {
+        unordered_map<int,vector<int>> adj;
+        unordered_map<int,int> indegree;
+        unordered_map<int,int> outdegree;
+        
+        for(int i=0;i<pairs.size();i++){
+            adj[pairs[i][0]].push_back(pairs[i][1]);
+            indegree[pairs[i][1]]++;
+            outdegree[pairs[i][0]]++;
+        }
+        int startnode=pairs[0][0];
+        for(auto &it:adj){
+
+            if(outdegree[it.first]-indegree[it.first]==1){
+                startnode=it.first;
+                
+                break;
+            }
+        }
+        vector<int> path;
+        stack<int> st;
+        st.push(startnode);
+        while(!st.empty()){
+            int currNode=st.top();
+            if(!adj[currNode].empty()){
+                int nei=adj[currNode].back();
+                adj[currNode].pop_back();
+                st.push(nei);
+            }else{
+                path.push_back(currNode);
+                st.pop();
+            }
+        }
+        reverse(path.begin(),path.end());
+        vector<vector<int>>result;
+        for(int i=0;i<path.size()-1;i++){
+            result.push_back({path[i],path[i+1]});
+        }
+        return result;
+
+    }
+};
