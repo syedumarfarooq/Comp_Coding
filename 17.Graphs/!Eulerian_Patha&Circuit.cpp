@@ -5,7 +5,7 @@
 *//Eulerain circuit
 //a eulerain path which starts and ends on the same node.
 *//not all graphs have eulerain circuit
-
+*//****************BELOW INFO IS FOR UNDIRECTED GRAPH ****************
 *//if the graph has eulerain circuit then u can start your path/circuit from any node youll get a eulerain path /circuit
 *//all vertices with non-zero degree(number of edges on a node) must belong to a single connected componenet then only there can be a 
   // euler path if not it will contradict the basic condition of euler path that is visit all edges, then if there is zero degree
@@ -29,3 +29,18 @@
 
 //if a graph only has eulerain path then its called semi eulerian graph
 // if a graph has a eulerain circuit then its called eulerian graph
+
+
+*//****************BELOW INFO IS FOR DIRECTED GRAPH ****************
+
+*//in the directed graph ull have exactly two nodes with outdegree-indegree = 1 so there will be two nodes which will
+// satisfy outdegree[node]-indegree[node]==1, if it does then it has a euler path, and the source node will have 
+// outdegree[source node]-indegree[source node]=1, and the destingation node will have indegree[dest node]-outdegree[dest node]=1 and the
+// other nodes will have  outdegree=indegree
+
+*//after all the above condition u'll know if there is euler path or not , then we need to choose the correct starting positioon 
+// to find the euler path, we take  the node for the  starting position which follows or satifies outdegree[node]-indegree[node]==1, i.e
+ // outdegree>indegree
+
+
+*//if all the nodes have same indegree and outdegree then it is a euler circuit then u can choose any node to find a euler path
