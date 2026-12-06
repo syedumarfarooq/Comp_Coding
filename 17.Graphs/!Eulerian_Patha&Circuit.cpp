@@ -8,13 +8,20 @@
 
 *//if the graph has eulerain circuit then u can start your path/circuit from any node youll get a eulerain path /circuit
 *//all vertices with non-zero degree(number of edges on a node) must belong to a single connected componenet then only there can be a 
-  // euler path if not it will contradict the basic condition of euler path that is visit all edges then if there is zero degree
-// node which is not  connected, has no edge so it cannot be connected but still that graph can form a eulerain path
+  // euler path if not it will contradict the basic condition of euler path that is visit all edges, then if there is zero degree
+// node which means it is not  connected, has no edge  but still that graph can form a eulerain path beacuse we need to visit all paths
+// as there is non in zero degree vertex 
+*//if you want to check if all the  vertex belong to single connected graph,then we take a non-zero vertex then we apply 
+// dfs and mark visited to all the vertex which dfs visits, if all vertex are visited then its connected if not not connected,
+*//  if  we need to check if there is a eulerain  path or circuit by counting the number of degree of each vertex,first you need to check
+// if all the non-zero vertex are connected to single component ,and then if all vertex have even degree then its a eulerian circuit, 
+// if there is 2 odd degree vertex amoung the rest then it has eulerain path, 
 
 *//all vertices should have even degree then its a euler circuit and it should be undirected graph
 // The entire connected graph must have all vertices of even degree for an Eulerian circuit to exist.
 
-*//In an undirected graph, an Eulerian path that is NOT a circuit must start and end at the two odd-degree vertices.
+*//In an undirected graph, an Eulerian path that is NOT a circuit must start and end at the two odd-degree vertices.if the 
+//odd degree vertices are more than two then it is not a eulerain path too
 
 // When we enter a vertex through one edge, we need another unused edge to leave that vertex.
 // Even degree (2, 4, 6): We can pair the edges to enter and leave.
