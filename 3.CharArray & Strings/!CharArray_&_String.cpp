@@ -1,4 +1,8 @@
 // Class I
+*// string comparison in cpp i.e string1== string 2
+in cpp when conapring two string its checks its lengths first which takes O(1) time then when size matches then only it compares each char of both string
+if not moves forward
+
 // CHAR ARRAY
     char name[100];
     cin>>name;
